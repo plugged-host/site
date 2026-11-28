@@ -7,15 +7,19 @@ services. Plain HTML pages and one compiled stylesheet, served by Cloudflare Wor
 
 - **Pages:** `index.html`, `about.html`, `contact.html`, `guides/`, `404.html`. No framework, no
   client-side build: what's in the repo is what's served.
+- **Logos:** `assets/brand/` holds copies of the brand kit's files: the lockup in two cuts
+  (`plugged-logo-on-ink.svg` for the dark theme, `plugged-logo.svg` for light), `plugged-favicon.svg`, and
+  PNGs rasterised from them (96 px favicon, 180 px touch icon, 1200 × 630 social image).
+  Never retype the wordmark; replace the files from the kit.
 - **Styles:** Tailwind CSS v4, compiled locally and committed (`assets/app.src.css` →
-  `assets/app.v5.css`). A strict Content Security Policy (`_headers`) allows no inline styles or
+  `assets/app.v6.css`). A strict Content Security Policy (`_headers`) allows no inline styles or
   scripts and no CDNs, so the stylesheet and the fonts (`assets/fonts/`) are self-hosted. The file
-  name carries a version (`app.v5.css`): bump it when the styles change, assets are cached for a week.
+  name carries a version (`app.v6.css`): bump it when the styles change, assets are cached for a week.
 - **Hosting:** the Cloudflare Worker `site-plugged`, static assets (`wrangler.jsonc`). `worker.js`
   answers `/data/*` (the live status shown on the page) by asking the
   [status Worker](https://github.com/plugged-host/status) (`status-plugged`, service binding
   `STATUS`); everything else is a static file. `_redirects` handles old URLs; `/terms` and
-  `/privacy` go to noprofit.space.
+  `/privacy` go to zaleris.com.
 - **The upload is the repo root:** `.assetsignore` keeps tooling, sources and these docs out of it.
   A new file that is not part of the site goes in there too.
 

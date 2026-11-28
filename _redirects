@@ -1,7 +1,10 @@
 # Static-asset redirects (Cloudflare Workers assets). /data/* is answered by
 # worker.js from the status Worker — _redirects cannot proxy to another host.
-# The Terms and the Privacy Policy moved to noprofit.space, which runs plugged.host.
-/terms         https://noprofit.space/terms    301
-/terms.html    https://noprofit.space/terms    301
-/privacy       https://noprofit.space/privacy  301
-/privacy.html  https://noprofit.space/privacy  301
+# The Terms and the Privacy Policy are Zaleris's (formerly noprofit.space), which runs plugged.host.
+/terms         https://zaleris.com/terms    301
+/terms.html    https://zaleris.com/terms    301
+/privacy       https://zaleris.com/privacy  301
+/privacy.html  https://zaleris.com/privacy  301
+# The logo files before the brand kit (2026-11-28); old links and cached embeds.
+/assets/plugged.host-v3.png     /assets/brand/plugged-512.png  301
+/assets/plugged.host-96-v3.png  /assets/brand/plugged-96.png   301
